@@ -1,0 +1,38 @@
+{
+  "current": {
+    "wordmark": "VARNOR",
+    "color_background": "#F3EFE6",
+    "color_surface": "#E8E1D5",
+    "color_text": "#20211F",
+    "color_muted": "#746F67",
+    "color_accent": "#A55F35",
+    "color_success": "#3E6251",
+    "color_error": "#9B3E32",
+    "page_width": 1440,
+    "button_radius": 0,
+    "card_radius": 0,
+    "free_shipping_threshold": 150,
+    "show_cart_note": false,
+    "show_portfolio_badge": true,
+    "portfolio_badge_text": "PORTFOLIO DEMO · BY HUY TRƯƠNG",
+    "social_description": "Considered travel and work accessories by VARNOR."
+  },
+  "presets": {
+    "VARNOR": {
+      "wordmark": "VARNOR",
+      "color_background": "#F3EFE6",
+      "color_surface": "#E8E1D5",
+      "color_text": "#20211F",
+      "color_muted": "#746F67",
+      "color_accent": "#A55F35",
+      "color_success": "#3E6251",
+      "color_error": "#9B3E32",
+      "page_width": 1440,
+      "button_radius": 0,
+      "card_radius": 0,
+      "free_shipping_threshold": 150,
+      "show_portfolio_badge": true,
+      "portfolio_badge_text": "PORTFOLIO DEMO · BY HUY TRƯƠNG"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "general": {
+    "accessibility": {
+      "skip_to_content": "Skip to content",
+      "close": "Close",
+      "loading": "Loading",
+      "error": "Something went wrong. Please try again."
+    },
+    "search": {
+      "search": "Search",
+      "placeholder": "Search products",
+      "submit": "Search",
+      "clear": "Clear search",
+      "view_all": "View all results for “{{ terms }}”"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to bag",
+      "sold_out": "Sold out",
+      "unavailable": "Unavailable",
+      "quantity": "Quantity",
+      "quick_add": "Quick add"
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Your bag",
+      "empty": "Your bag is empty.",
+      "checkout": "Checkout",
+      "subtotal": "Subtotal",
+      "remove": "Remove",
+      "continue_shopping": "Continue shopping",
+      "shipping_note": "Taxes and shipping calculated at checkout."
+    }
+  }
+}
+

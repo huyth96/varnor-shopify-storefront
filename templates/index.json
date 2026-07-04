@@ -1,0 +1,31 @@
+{
+  "sections": {
+    "hero": { "type": "editorial-hero", "settings": { "primary_link": "/collections/travel", "secondary_link": "/collections/new-arrivals" } },
+    "featured": { "type": "featured-collection", "settings": { "collection": "new-arrivals", "products_to_show": 4, "columns": "4" } },
+    "categories": {
+      "type": "category-showcase",
+      "blocks": {
+        "commute": { "type": "category", "settings": { "heading": "For the commute", "text": "Work-ready carry", "link": "/collections/work", "fallback_image": "transit-pack.png" } },
+        "travel": { "type": "category", "settings": { "heading": "For the departure", "text": "Travel in measured form", "link": "/collections/travel", "fallback_image": "varnor-travel-lifestyle.png" } },
+        "desk": { "type": "category", "settings": { "heading": "For the desk", "text": "A quieter workspace", "link": "/collections/work", "fallback_image": "field-desk-mat.png" } }
+      },
+      "block_order": ["commute", "travel", "desk"],
+      "settings": {}
+    },
+    "spotlight": { "type": "product-spotlight", "settings": { "product": "transit-pack" } },
+    "materials": {
+      "type": "materials-story",
+      "blocks": {
+        "fact1": { "type": "fact", "settings": { "number": "01", "heading": "Tension-tested", "text": "Reinforced at daily load points" } },
+        "fact2": { "type": "fact", "settings": { "number": "02", "heading": "Lower-impact shell", "text": "Recycled high-tenacity nylon" } },
+        "fact3": { "type": "fact", "settings": { "number": "03", "heading": "Serviceable details", "text": "Selected replaceable hardware" } }
+      },
+      "block_order": ["fact1", "fact2", "fact3"],
+      "settings": { "link": "/pages/materials-care" }
+    },
+    "lifestyle": { "type": "lifestyle-banner", "settings": { "link": "/collections/travel" } },
+    "promo": { "type": "promotional-banner", "settings": { "text": "Build a coordinated carry system for work and travel.", "link_label": "SHOP ALL", "link": "/collections/all" } }
+  },
+  "order": ["hero", "featured", "categories", "spotlight", "materials", "lifestyle", "promo"]
+}
+

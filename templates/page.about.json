@@ -1,0 +1,7 @@
+{
+  "sections": {
+    "intro": { "type": "rich-text", "settings": { "eyebrow": "OUR APPROACH", "heading": "Carry only what earns its place.", "text": "<p>VARNOR is an independent design study in useful travel and work accessories. Every piece begins with a real movement—commuting, packing, arriving, setting up—then removes what does not serve it.</p>", "alignment": "left" } },
+    "craft": { "type": "image-with-copy", "settings": { "eyebrow": "MATERIAL & METHOD", "heading": "Designed around points of use.", "text": "<p>We pay attention to where a hand reaches, where weight gathers, and where hardware meets fabric. The result is a quieter object that gets easier to use over time.</p>", "fallback_image": "varnor-craftsmanship.png", "image_alt": "Hands inspecting a VARNOR bag seam", "image_position": "left", "link_label": "EXPLORE MATERIALS & CARE", "link": "/pages/materials-care" } }
+  },
+  "order": ["intro", "craft"]
+}

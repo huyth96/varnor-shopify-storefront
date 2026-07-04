@@ -1,0 +1,7 @@
+{
+  "sections": {
+    "intro": { "type": "rich-text", "settings": { "eyebrow": "SHIPPING & RETURNS", "heading": "Clear terms before checkout.", "text": "<p>Orders dispatch in 1–2 business days. Standard shipping within the United States is $8, or complimentary when the merchandise subtotal reaches $150. Standard delivery usually takes 3–6 business days after dispatch.</p><p>Unused items in original condition and packaging can be returned within 30 days of delivery. Original shipping fees are not refundable.</p>", "alignment": "left", "link_label": "CONTACT CLIENT CARE", "link": "/pages/contact" } },
+    "faq": { "type": "faq", "blocks": { "one": { "type": "item", "settings": { "question": "When will my order leave?", "answer": "<p>Orders normally dispatch within 1–2 business days, excluding public holidays.</p>" } }, "two": { "type": "item", "settings": { "question": "How does complimentary shipping work?", "answer": "<p>Standard shipping is complimentary when the merchandise subtotal is $150 or more after discounts and before taxes.</p>" } }, "three": { "type": "item", "settings": { "question": "What can be returned?", "answer": "<p>Unused items in original condition and packaging can be returned within 30 days of delivery.</p>" } } }, "block_order": ["one", "two", "three"], "settings": { "eyebrow": "POLICY DETAILS", "heading": "Before you send it back.", "text": "Contact client care with your order number to begin a return." } }
+  },
+  "order": ["intro", "faq"]
+}

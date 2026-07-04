@@ -1,0 +1,13 @@
+# Local Shopify CLI state
+.shopify/
+
+# Editor and operating-system files
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Generated root-level package duplicate
+/VARNOR-*.zip
+
+# Temporary browser profiles
+.edge-*/

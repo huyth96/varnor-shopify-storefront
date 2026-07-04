@@ -1,0 +1,8 @@
+{
+  "sections": {
+    "intro": { "type": "rich-text", "settings": { "eyebrow": "MATERIALS & CARE", "heading": "Made to stay in use.", "text": "<p>Our core shell uses recycled high-tenacity nylon with a solution-dyed lining and powder-coated hardware. Selected pieces use responsibly audited leather accents where touch and long wear matter.</p>", "alignment": "left" } },
+    "image": { "type": "image-with-copy", "settings": { "eyebrow": "CARE ROUTINE", "heading": "Clean less. Care better.", "text": "<p>Brush away dry debris first. Spot clean fabric with cool water and mild soap, then air dry away from direct heat. Condition leather accents sparingly with a neutral product.</p>", "fallback_image": "varnor-craftsmanship.png", "image_alt": "Close inspection of VARNOR bag construction", "image_position": "right" } },
+    "faq": { "type": "faq", "blocks": { "one": { "type": "item", "settings": { "question": "Can I machine wash a bag?", "answer": "<p>No. Machine washing can damage coatings, structure, and hardware. Spot clean and air dry.</p>" } }, "two": { "type": "item", "settings": { "question": "How should I store it?", "answer": "<p>Empty the bag, open compartments, and store it upright in a dry place away from direct sun.</p>" } }, "three": { "type": "item", "settings": { "question": "What if hardware needs attention?", "answer": "<p>Contact client care with the product name, color, and clear photos so the available repair or replacement path can be assessed.</p>" } } }, "block_order": ["one", "two", "three"], "settings": { "eyebrow": "CARE QUESTIONS", "heading": "Keep the material honest.", "text": "Simple care preserves coating, structure, and hand-feel." } }
+  },
+  "order": ["intro", "image", "faq"]
+}

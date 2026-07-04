@@ -1,0 +1,59 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "VARNOR",
+    "theme_version": "1.0.0",
+    "theme_author": "Portfolio Project",
+    "theme_documentation_url": "https://shopify.dev/docs/storefronts/themes",
+    "theme_support_url": "https://help.shopify.com"
+  },
+  {
+    "name": "Brand",
+    "settings": [
+      { "type": "image_picker", "id": "logo", "label": "Logo image" },
+      { "type": "text", "id": "wordmark", "label": "Text wordmark", "default": "VARNOR" },
+      { "type": "image_picker", "id": "favicon", "label": "Favicon" }
+    ]
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      { "type": "color", "id": "color_background", "label": "Background", "default": "#F3EFE6" },
+      { "type": "color", "id": "color_surface", "label": "Surface", "default": "#E8E1D5" },
+      { "type": "color", "id": "color_text", "label": "Text", "default": "#20211F" },
+      { "type": "color", "id": "color_muted", "label": "Muted text", "default": "#746F67" },
+      { "type": "color", "id": "color_accent", "label": "Accent", "default": "#A55F35" },
+      { "type": "color", "id": "color_success", "label": "Success", "default": "#3E6251" },
+      { "type": "color", "id": "color_error", "label": "Error", "default": "#9B3E32" }
+    ]
+  },
+  {
+    "name": "Layout",
+    "settings": [
+      { "type": "range", "id": "page_width", "min": 1120, "max": 1800, "step": 40, "unit": "px", "label": "Page width", "default": 1440 },
+      { "type": "range", "id": "button_radius", "min": 0, "max": 20, "step": 1, "unit": "px", "label": "Button radius", "default": 0 },
+      { "type": "range", "id": "card_radius", "min": 0, "max": 20, "step": 1, "unit": "px", "label": "Card radius", "default": 0 }
+    ]
+  },
+  {
+    "name": "Cart",
+    "settings": [
+      { "type": "range", "id": "free_shipping_threshold", "min": 0, "max": 500, "step": 5, "unit": "$", "label": "Free shipping threshold", "default": 150 },
+      { "type": "checkbox", "id": "show_cart_note", "label": "Show cart note", "default": false }
+    ]
+  },
+  {
+    "name": "Social sharing",
+    "settings": [
+      { "type": "image_picker", "id": "social_share_image", "label": "Default social sharing image" },
+      { "type": "textarea", "id": "social_description", "label": "Default social description", "default": "Considered travel and work accessories by VARNOR." }
+    ]
+  },
+  {
+    "name": "Portfolio disclosure",
+    "settings": [
+      { "type": "checkbox", "id": "show_portfolio_badge", "label": "Show portfolio badge", "default": true },
+      { "type": "text", "id": "portfolio_badge_text", "label": "Badge text", "default": "PORTFOLIO DEMO · BY HUY TRƯƠNG" }
+    ]
+  }
+]

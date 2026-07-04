@@ -1,0 +1,1 @@
+{ "sections": { "main": { "type": "contact-form", "settings": { "heading": "How can we help?", "text": "Questions about fit, materials, an order, or a return are welcome. Include the product name and color when useful.", "email": "care@varnor.example" } } }, "order": ["main"] }

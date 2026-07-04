@@ -1,0 +1,9 @@
+docs/**
+data/**
+product-assets/**
+screenshots/**
+dist/**
+README.md
+BUILD_STATUS.md
+.theme-check.yml
+

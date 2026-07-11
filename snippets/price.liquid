@@ -1,0 +1,12 @@
+{%- liquid
+  assign price_target = target | default: product.selected_or_first_available_variant | default: product
+  assign price_value = price_target.price
+  assign compare_value = price_target.compare_at_price
+-%}
+<div class="price{% if compare_value > price_value %} price--sale{% endif %}" data-price-wrapper>
+  <span class="price__current" data-product-price>{{ price_value | money }}</span>
+  {%- if compare_value > price_value -%}
+    <s class="price__compare" data-product-compare-price>{{ compare_value | money }}</s>
+  {%- endif -%}
+</div>
+

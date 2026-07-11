@@ -1,0 +1,145 @@
+{%- liquid
+  assign card_product = product
+  assign card_title = card_product.title | default: fallback_title
+  assign card_url = card_product.url | default: fallback_url
+  assign card_alt = card_product.featured_image.alt | default: card_title
+  assign resolved_fallback_image = fallback_image
+
+  if resolved_fallback_image == blank and card_product != blank
+    case card_product.handle
+      when 'transit-pack'
+        assign resolved_fallback_image = 'transit-pack.png'
+      when 'weekender-42'
+        assign resolved_fallback_image = 'weekender-42.png'
+      when 'studio-tote'
+        assign resolved_fallback_image = 'studio-tote.png'
+      when 'grid-tech-organizer'
+        assign resolved_fallback_image = 'grid-tech-organizer.png'
+      when 'cable-folio'
+        assign resolved_fallback_image = 'cable-folio.png'
+      when 'passage-sleeve'
+        assign resolved_fallback_image = 'passage-sleeve.png'
+      when 'field-desk-mat'
+        assign resolved_fallback_image = 'field-desk-mat.png'
+      when 'divide-travel-pouch'
+        assign resolved_fallback_image = 'divide-travel-pouch.png'
+    endcase
+  endif
+
+  assign selected_card_variant = card_product.selected_or_first_available_variant
+  assign color_option = blank
+  if card_product != blank
+    for option in card_product.options_with_values
+      if option.name == 'Color' or option.name == 'Colour'
+        assign color_option = option
+        break
+      endif
+    endfor
+  endif
+-%}
+
+<article class="product-card" data-product-card>
+  {%- capture card_media -%}
+    {% render 'responsive-image',
+      image: card_product.featured_image,
+      fallback: resolved_fallback_image,
+      alt: card_alt,
+      class: 'product-card__image',
+      sizes: '(min-width: 990px) 25vw, 50vw',
+      width: 1000,
+      height: 1250
+    %}
+    {%- if card_product != blank and card_product.available == false -%}
+      <span class="product-card__badge" data-card-badge>Sold out</span>
+    {%- elsif badge != blank -%}
+      <span class="product-card__badge" data-card-badge>{{ badge }}</span>
+    {%- endif -%}
+  {%- endcapture -%}
+
+  {%- if card_url != blank -%}
+    <a class="product-card__media" href="{{ card_url }}" aria-label="View {{ card_title | escape }}" data-card-link>{{ card_media }}</a>
+  {%- else -%}
+    <div class="product-card__media product-card__media--preview" aria-hidden="true">{{ card_media }}</div>
+  {%- endif -%}
+
+  <div class="product-card__content">
+    <div class="product-card__heading-row">
+      <h3 class="product-card__title">
+        {%- if card_url != blank -%}<a href="{{ card_url }}" data-card-link>{{ card_title }}</a>{%- else -%}{{ card_title }}{%- endif -%}
+      </h3>
+      <div data-card-price>
+        {%- if card_product != blank -%}
+          {% render 'price', product: card_product, target: selected_card_variant %}
+        {%- elsif fallback_price != blank -%}
+          <span class="price__current">{{ fallback_price }}</span>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div class="product-card__footer">
+      <div class="product-card__color-control">
+        <div class="product-card__swatches" role="group" aria-label="Choose a color for {{ card_title | escape }}">
+          {%- if color_option != blank -%}
+            {%- assign color_option_index = color_option.position | minus: 1 -%}
+            {%- for value in color_option.values limit: 4 -%}
+              {%- liquid
+                assign color_value_name = value.name | default: value
+                assign color_variant = blank
+                for variant in card_product.variants
+                  if variant.options[color_option_index] == color_value_name
+                    assign color_variant = variant
+                    break
+                  endif
+                endfor
+                assign color_variant_image = color_variant.featured_image | default: card_product.featured_image
+                assign color_variant_url = card_product.url | append: '?variant=' | append: color_variant.id
+              -%}
+              <button
+                class="mini-swatch swatch--{{ color_value_name | handleize }}{% unless color_variant.available %} is-unavailable{% endunless %}"
+                type="button"
+                title="{{ color_value_name }}{% unless color_variant.available %} — sold out{% endunless %}"
+                aria-label="Select {{ color_value_name }}{% unless color_variant.available %}, sold out{% endunless %}"
+                aria-pressed="{% if color_variant == selected_card_variant %}true{% else %}false{% endif %}"
+                data-card-variant
+                data-color-name="{{ color_value_name | escape }}"
+                data-variant-id="{{ color_variant.id }}"
+                data-variant-url="{{ color_variant_url }}"
+                data-variant-price="{{ color_variant.price }}"
+                data-variant-compare-price="{{ color_variant.compare_at_price }}"
+                data-variant-available="{{ color_variant.available }}"
+                {% if color_variant_image != blank %}data-image-src="{{ color_variant_image | image_url: width: 1000 }}"{% elsif resolved_fallback_image != blank %}data-image-src="{{ resolved_fallback_image | asset_url }}"{% endif %}
+              ><span class="visually-hidden">{{ color_value_name }}</span></button>
+            {%- endfor -%}
+          {%- else -%}
+            {%- assign preview_colors = fallback_colors | default: 'Graphite|Field Olive|Sandstone' | split: '|' -%}
+            {%- for value in preview_colors limit: 4 -%}
+              <button
+                class="mini-swatch swatch--{{ value | handleize }}"
+                type="button"
+                title="{{ value }}"
+                aria-label="Preview {{ value }}"
+                aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
+                data-card-variant
+                data-color-name="{{ value | escape }}"
+              ><span class="visually-hidden">{{ value }}</span></button>
+            {%- endfor -%}
+          {%- endif -%}
+        </div>
+        <span class="product-card__color-label" data-card-color-label>
+          {%- if color_option != blank -%}{{ color_option.selected_value }}{%- else -%}{{ preview_colors.first | default: 'Graphite' }}{%- endif -%}
+        </span>
+      </div>
+
+      {%- if card_product != blank -%}
+        <form method="post" action="{{ routes.cart_add_url }}" class="quick-add-form" data-ajax-cart-form>
+          <input type="hidden" name="id" value="{{ selected_card_variant.id }}" data-card-variant-input>
+          <input type="hidden" name="quantity" value="1">
+          <button type="submit" class="quick-add-button" data-card-quick-add {% unless selected_card_variant.available %}disabled{% endunless %}>
+            <span>{% render 'icon', name: 'plus' %} <span data-card-quick-add-text>{% if selected_card_variant.available %}{{ 'products.product.quick_add' | t }}{% else %}{{ 'products.product.sold_out' | t }}{% endif %}</span></span>
+            {% render 'loading-indicator' %}
+          </button>
+        </form>
+      {%- endif -%}
+    </div>
+  </div>
+</article>

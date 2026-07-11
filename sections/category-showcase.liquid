@@ -1,0 +1,56 @@
+<section class="section category-showcase">
+  <div class="page-width">
+    <div class="section-heading"><div><p class="eyebrow">{{ section.settings.eyebrow }}</p><h2>{{ section.settings.heading }}</h2></div></div>
+    <div class="category-grid">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign category_href = block.settings.link | default: routes.all_products_collection_url
+          if category_href contains '/collections/travel' and collections['travel'] == blank
+            assign category_href = routes.all_products_collection_url
+          elsif category_href contains '/collections/work' and collections['work'] == blank
+            assign category_href = routes.all_products_collection_url
+          endif
+        -%}
+        <a class="category-tile" href="{{ category_href }}" {{ block.shopify_attributes }}>
+          <div class="category-tile__media">
+            {% render 'responsive-image', image: block.settings.image, fallback: block.settings.fallback_image, alt: block.settings.heading, class: 'category-tile__image', sizes: '(min-width: 990px) 34vw, 85vw', width: 1200, height: 1500 %}
+          </div>
+          <div class="category-tile__content"><span>{{ block.settings.heading }}</span><small>{{ block.settings.text }}</small>{% render 'icon', name: 'arrow' %}</div>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Category showcase",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "SHOP BY USE" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "A system for the way you move." }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "For the commute" },
+        { "type": "text", "id": "text", "label": "Text", "default": "Work-ready carry" },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "select", "id": "fallback_image", "label": "Generated fallback", "default": "transit-pack.png", "options": [
+          { "value": "transit-pack.png", "label": "Transit Pack" }, { "value": "varnor-travel-lifestyle.png", "label": "Travel lifestyle" }, { "value": "field-desk-mat.png", "label": "Desk mat" }, { "value": "studio-tote.png", "label": "Studio Tote" }
+        ] }
+      ]
+    }
+  ],
+  "max_blocks": 3,
+  "presets": [{
+    "name": "Category showcase",
+    "blocks": [
+      { "type": "category", "settings": { "heading": "For the commute", "text": "Work-ready carry", "link": "/collections/work", "fallback_image": "transit-pack.png" } },
+      { "type": "category", "settings": { "heading": "For the departure", "text": "Travel in measured form", "link": "/collections/travel", "fallback_image": "varnor-travel-lifestyle.png" } },
+      { "type": "category", "settings": { "heading": "For the desk", "text": "A quieter workspace", "link": "/collections/work", "fallback_image": "field-desk-mat.png" } }
+    ]
+  }]
+}
+{% endschema %}

@@ -1,0 +1,36 @@
+{%- liquid
+  assign spotlight_product = section.settings.product | default: all_products['transit-pack']
+  assign spotlight_alt = spotlight_product.featured_image.alt | default: 'Graphite Transit Pack'
+  assign spotlight_url = spotlight_product.url | default: routes.all_products_collection_url
+-%}
+<section class="section product-spotlight">
+  <div class="page-width product-spotlight__grid">
+    <div class="product-spotlight__media">
+      {% render 'responsive-image', image: spotlight_product.featured_image, fallback: 'transit-pack.png', alt: spotlight_alt, class: 'product-spotlight__image', sizes: '(min-width: 990px) 56vw, 100vw', width: 1300, height: 1625 %}
+    </div>
+    <div class="product-spotlight__content">
+      <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+      <h2>{{ spotlight_product.title | default: section.settings.fallback_title }}</h2>
+      {%- if spotlight_product != blank -%}{% render 'price', product: spotlight_product %}{%- else -%}<p class="product-spotlight__fallback-price">$189</p>{%- endif -%}
+      <p>{{ section.settings.text }}</p>
+      <ul class="feature-list" role="list">
+        <li><span>01</span> 22-liter volume with a protected 16-inch laptop sleeve</li>
+        <li><span>02</span> Dual-access organization for quick transitions</li>
+        <li><span>03</span> Recycled shell fabric and powder-coated hardware</li>
+      </ul>
+      <a class="button button--dark" href="{{ spotlight_url }}">VIEW THE TRANSIT PACK</a>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Product spotlight",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "THE DAILY STANDARD" },
+    { "type": "product", "id": "product", "label": "Product" },
+    { "type": "text", "id": "fallback_title", "label": "Fallback title", "default": "Transit Pack" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "A structured 22-liter pack with enough room for the workday and the restraint to carry beyond it." }
+  ],
+  "presets": [{ "name": "Product spotlight" }]
+}
+{% endschema %}

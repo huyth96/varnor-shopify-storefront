@@ -1,0 +1,11 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "services": { "type": "shipping-strip", "settings": {} },
+    "newsletter": { "type": "newsletter", "settings": {} },
+    "footer": { "type": "site-footer", "settings": {} }
+  },
+  "order": ["services", "newsletter", "footer"]
+}
+

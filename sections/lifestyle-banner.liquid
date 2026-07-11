@@ -1,0 +1,27 @@
+<section class="lifestyle-banner">
+  <div class="lifestyle-banner__media">
+    {% render 'responsive-image', image: section.settings.image, fallback: 'varnor-travel-lifestyle.png', alt: section.settings.image_alt, class: 'lifestyle-banner__image', sizes: '100vw', width: 2000, height: 1125 %}
+  </div>
+  <div class="lifestyle-banner__overlay">
+    <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+    <h2>{{ section.settings.heading }}</h2>
+    <p>{{ section.settings.text }}</p>
+    <a class="button button--light" href="{{ section.settings.link | default: '/collections/travel' }}">{{ section.settings.link_label }}</a>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Lifestyle banner",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "image_alt", "label": "Image alt text", "default": "Traveler carrying a graphite weekender along a quiet railway platform" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "THE 48-HOUR EDIT" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Leave with less. Carry it better." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "A measured system for the short trip: one weekender, one pouch, no wasted space." },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "SHOP TRAVEL" },
+    { "type": "url", "id": "link", "label": "Link" }
+  ],
+  "presets": [{ "name": "Lifestyle banner" }]
+}
+{% endschema %}
+

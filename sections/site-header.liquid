@@ -1,0 +1,96 @@
+{%- liquid
+  assign new_arrivals_url = collections['new-arrivals'].url | default: routes.all_products_collection_url
+  assign travel_url = collections['travel'].url | default: routes.all_products_collection_url
+  assign work_url = collections['work'].url | default: routes.all_products_collection_url
+  assign about_url = pages['about'].url | default: routes.root_url
+-%}
+<header class="site-header" data-site-header>
+  <div class="site-header__inner page-width">
+    <button class="icon-button site-header__menu-button" type="button" data-drawer-open="MobileMenu" aria-controls="MobileMenu" aria-expanded="false">
+      <span class="visually-hidden">Open menu</span>{% render 'icon', name: 'menu' %}
+    </button>
+
+    <a class="site-header__logo" href="{{ routes.root_url }}" aria-label="{{ shop.name }} home">
+      {%- if settings.logo != blank -%}
+        {{ settings.logo | image_url: width: 360 | image_tag: widths: '180, 240, 360', alt: shop.name }}
+      {%- else -%}
+        {{ settings.wordmark | default: shop.name | escape }}
+      {%- endif -%}
+    </a>
+
+    <nav class="site-header__nav" aria-label="Main navigation">
+      <ul class="site-header__nav-list" role="list">
+        {%- for link in section.settings.menu.links -%}
+          <li>
+            <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title }}</a>
+            {%- if link.links != blank -%}
+              <ul class="site-header__submenu" role="list">
+                {%- for childlink in link.links -%}<li><a href="{{ childlink.url }}">{{ childlink.title }}</a></li>{%- endfor -%}
+              </ul>
+            {%- endif -%}
+          </li>
+        {%- else -%}
+          <li><a href="{{ new_arrivals_url }}">New Arrivals</a></li>
+          <li><a href="{{ travel_url }}">Travel</a></li>
+          <li><a href="{{ work_url }}">Work</a></li>
+          <li><a href="{{ about_url }}">About</a></li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+
+    <div class="site-header__utilities">
+      <button class="icon-button" type="button" data-drawer-open="SearchDrawer" aria-controls="SearchDrawer" aria-expanded="false">
+        <span class="visually-hidden">{{ 'general.search.search' | t }}</span>{% render 'icon', name: 'search' %}
+      </button>
+      <a class="icon-button site-header__account" href="{{ routes.account_url }}">
+        <span class="visually-hidden">Account</span>{% render 'icon', name: 'account' %}
+      </a>
+      <button class="icon-button site-header__bag" type="button" data-drawer-open="CartDrawer" aria-controls="CartDrawer" aria-expanded="false">
+        <span class="visually-hidden">{{ 'cart.general.title' | t }}</span>{% render 'icon', name: 'bag' %}
+        <span class="site-header__cart-count" data-cart-count>{{ cart.item_count }}</span>
+      </button>
+    </div>
+  </div>
+
+  <aside id="MobileMenu" class="drawer drawer--left mobile-menu" data-drawer aria-hidden="true" aria-label="Mobile menu">
+    <div class="drawer__header"><span class="drawer__eyebrow">Menu</span><button class="icon-button" type="button" data-drawer-close><span class="visually-hidden">Close menu</span>{% render 'icon', name: 'close' %}</button></div>
+    <nav aria-label="Mobile navigation">
+      <ul class="mobile-menu__list" role="list">
+        {%- for link in section.settings.menu.links -%}
+          <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+        {%- else -%}
+          <li><a href="{{ new_arrivals_url }}">New Arrivals</a></li><li><a href="{{ travel_url }}">Travel</a></li><li><a href="{{ work_url }}">Work</a></li><li><a href="{{ about_url }}">About</a></li>
+        {%- endfor -%}
+      </ul>
+      <a class="mobile-menu__account" href="{{ routes.account_url }}">Account</a>
+    </nav>
+  </aside>
+
+  <aside id="SearchDrawer" class="search-drawer" data-drawer aria-hidden="true" aria-label="Search">
+    <div class="page-width search-drawer__inner">
+      <div class="search-drawer__topline">
+        <p class="drawer__eyebrow">Search VARNOR</p>
+        <button class="icon-button" type="button" data-drawer-close><span class="visually-hidden">Close search</span>{% render 'icon', name: 'close' %}</button>
+      </div>
+      <predictive-search class="predictive-search">
+        <form action="{{ routes.search_url }}" method="get" role="search" class="search-form">
+          <label class="visually-hidden" for="HeaderSearch">{{ 'general.search.search' | t }}</label>
+          <span class="search-form__icon">{% render 'icon', name: 'search' %}</span>
+          <input id="HeaderSearch" type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'general.search.placeholder' | t }}" role="combobox" aria-expanded="false" aria-owns="predictive-search-results" aria-controls="predictive-search-results" aria-haspopup="listbox" aria-autocomplete="list" autocomplete="off" data-predictive-input>
+          <input name="options[prefix]" type="hidden" value="last">
+          <button class="search-form__clear" type="button" data-search-clear hidden>{{ 'general.search.clear' | t }}</button>
+          <button class="button button--dark search-form__submit" type="submit">{{ 'general.search.submit' | t }}</button>
+          <div class="predictive-search__results" data-predictive-results tabindex="-1"></div>
+        </form>
+      </predictive-search>
+    </div>
+  </aside>
+</header>
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" }
+  ]
+}
+{% endschema %}

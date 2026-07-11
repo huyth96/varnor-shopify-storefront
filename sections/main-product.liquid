@@ -1,0 +1,109 @@
+{%- liquid
+  assign selected_variant = product.selected_or_first_available_variant
+  assign product_form_id = 'ProductForm-' | append: section.id
+  assign product_fallback_image = 'transit-pack.png'
+  case product.handle
+    when 'weekender-42'
+      assign product_fallback_image = 'weekender-42.png'
+    when 'studio-tote'
+      assign product_fallback_image = 'studio-tote.png'
+    when 'grid-tech-organizer'
+      assign product_fallback_image = 'grid-tech-organizer.png'
+    when 'cable-folio'
+      assign product_fallback_image = 'cable-folio.png'
+    when 'passage-sleeve'
+      assign product_fallback_image = 'passage-sleeve.png'
+    when 'field-desk-mat'
+      assign product_fallback_image = 'field-desk-mat.png'
+    when 'divide-travel-pouch'
+      assign product_fallback_image = 'divide-travel-pouch.png'
+  endcase
+-%}
+<section class="product-page page-width" data-product-section data-section-id="{{ section.id }}">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a><span>/</span>{%- if product.collections.first -%}<a href="{{ product.collections.first.url }}">{{ product.collections.first.title }}</a><span>/</span>{%- endif -%}<span aria-current="page">{{ product.title }}</span></nav>
+  <div class="product-page__grid">
+    <div class="product-gallery" data-product-gallery>
+      <div class="product-gallery__stage">
+        {%- if product.media.size > 0 -%}
+          {%- for media in product.media -%}
+            <div class="product-gallery__media{% if forloop.first %} is-active{% endif %}" data-media-id="{{ media.id }}"{% unless forloop.first %} hidden{% endunless %}>
+              {%- case media.media_type -%}
+                {%- when 'image' -%}{{ media | image_url: width: 1800 | image_tag: widths: '540, 720, 900, 1200, 1600, 1800', sizes: '(min-width: 990px) 58vw, 100vw', loading: 'eager', alt: media.alt }}
+                {%- when 'video' -%}{{ media | video_tag: controls: true, image_size: '1200x' }}
+                {%- when 'external_video' -%}{{ media | external_video_tag }}
+                {%- when 'model' -%}{{ media | model_viewer_tag }}
+              {%- endcase -%}
+            </div>
+          {%- endfor -%}
+        {%- else -%}
+          <div class="product-gallery__media is-active">{% render 'responsive-image', fallback: product_fallback_image, alt: product.title, class: 'product-gallery__fallback', loading: 'eager', width: 1200, height: 1500 %}</div>
+        {%- endif -%}
+        <button class="product-gallery__zoom" type="button" data-gallery-zoom aria-haspopup="dialog">
+          {% render 'icon', name: 'search' %}<span>View larger</span>
+        </button>
+        <span class="product-gallery__counter"><span data-gallery-index>1</span> / <span>{{ product.media.size | at_least: 1 }}</span></span>
+      </div>
+      {%- if product.media.size > 1 -%}
+        <div class="product-gallery__thumbnails" role="list" aria-label="Product media">
+          {%- for media in product.media -%}<button type="button" class="product-gallery__thumb{% if forloop.first %} is-active{% endif %}" data-media-target="{{ media.id }}" aria-label="View media {{ forloop.index }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ media.preview_image | image_url: width: 180 | image_tag: loading: 'lazy', alt: media.alt }}</button>{%- endfor -%}
+        </div>
+      {%- endif -%}
+      <dialog class="product-zoom" data-product-zoom aria-label="Expanded product image">
+        <button class="icon-button product-zoom__close" type="button" data-product-zoom-close><span class="visually-hidden">Close expanded image</span>{% render 'icon', name: 'close' %}</button>
+        <figure><img src="{{ product_fallback_image | asset_url }}" alt="{{ product.title | escape }}" width="1200" height="1500" data-product-zoom-image><figcaption data-product-zoom-caption></figcaption></figure>
+      </dialog>
+    </div>
+
+    <div class="product-info">
+      <p class="eyebrow">{{ product.type | default: 'COMMUTER SERIES' }}</p>
+      <div class="product-info__heading"><h1>{{ product.title }}</h1>{% render 'price', product: product, target: selected_variant %}</div>
+      <p class="product-info__sku">SKU <span data-product-sku>{{ selected_variant.sku }}</span></p>
+      {% render 'availability-state', product: product, variant: selected_variant %}
+      <div class="product-info__description rte">{{ product.description }}</div>
+
+      {%- form 'product', product, id: product_form_id, class: 'product-form', data-ajax-cart-form: '' -%}
+        <select name="id" class="visually-hidden" data-variant-select aria-label="Product variant">
+          {%- for variant in product.variants -%}<option value="{{ variant.id }}"{% if variant == selected_variant %} selected{% endif %}{% unless variant.available %} disabled{% endunless %}>{{ variant.title }} — {{ variant.price | money }}</option>{%- endfor -%}
+        </select>
+        {% render 'variant-swatches', product: product, section: section %}
+        <div class="product-form__purchase">
+          <div><label class="field-label" for="Quantity-{{ section.id }}">{{ 'products.product.quantity' | t }}</label>{% render 'quantity-selector', value: 1, min: 1 %}</div>
+          <button class="button button--dark product-form__submit" type="submit" name="add" data-add-to-cart {% unless selected_variant.available %}disabled{% endunless %}>
+            <span data-add-to-cart-text>{% if selected_variant.available %}{{ 'products.product.add_to_cart' | t }}{% else %}{{ 'products.product.sold_out' | t }}{% endif %}</span>
+            {% render 'loading-indicator' %}
+          </button>
+        </div>
+        <p class="product-form__feedback" data-product-feedback role="status"></p>
+      {%- endform -%}
+
+      <ul class="product-benefits" role="list">
+        {%- assign feature_bullets = product.metafields.custom.feature_bullets.value -%}
+        {%- if feature_bullets != blank -%}{%- for feature in feature_bullets -%}<li>{% render 'icon', name: 'check' %}{{ feature }}</li>{%- endfor -%}
+        {%- else -%}<li>{% render 'icon', name: 'check' %}Protected device storage</li><li>{% render 'icon', name: 'check' %}Recycled high-tenacity shell</li><li>{% render 'icon', name: 'check' %}30-day returns</li>{%- endif -%}
+      </ul>
+
+      {%- capture details_content -%}<p>{{ product.metafields.custom.feature_summary.value | default: 'A measured carry layout with protected storage, fast-access organization, and a stable structured base.' }}</p>{%- endcapture -%}
+      {%- capture materials_content -%}<p>{{ product.metafields.custom.materials.value | default: 'Recycled high-tenacity nylon shell, solution-dyed lining, powder-coated metal hardware, and selected leather accents.' }}</p>{%- endcapture -%}
+      {%- capture dimensions_content -%}<p>{{ product.metafields.custom.dimensions.value | default: 'See the product specifications configured in Shopify metafields.' }}</p>{%- endcapture -%}
+      {%- capture care_content -%}<p>{{ product.metafields.custom.care.value | default: 'Spot clean with cool water and mild soap. Air dry away from direct heat.' }}</p>{%- endcapture -%}
+      {% render 'accordion', title: 'Details & features', content: details_content, open: true %}
+      {% render 'accordion', title: 'Materials', content: materials_content %}
+      {% render 'accordion', title: 'Dimensions', content: dimensions_content %}
+      {% render 'accordion', title: 'Care', content: care_content %}
+      {% render 'accordion', title: 'Shipping & returns', content: '<p>Free standard shipping on orders over $150. Unused items can be returned within 30 days of delivery.</p>' %}
+    </div>
+  </div>
+  <div class="mobile-purchase-bar" data-mobile-purchase-bar>
+    <div><strong>{{ product.title }}</strong><span data-mobile-product-price>{{ selected_variant.price | money }}</span></div>
+    <button class="button button--dark" type="submit" name="add" form="{{ product_form_id }}" data-mobile-add-to-cart {% unless selected_variant.available %}disabled{% endunless %}>
+      <span data-mobile-add-to-cart-text>{% if selected_variant.available %}Add to bag{% else %}Sold out{% endif %}</span>
+    </button>
+  </div>
+  <script type="application/json" data-product-variants>{{ product.variants | json }}</script>
+</section>
+{% schema %}
+{
+  "name": "Product information",
+  "settings": []
+}
+{% endschema %}

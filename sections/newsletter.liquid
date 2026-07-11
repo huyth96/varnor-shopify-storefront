@@ -1,0 +1,25 @@
+<section class="newsletter-section">
+  <div class="page-width newsletter-section__inner">
+    <div><p class="eyebrow">{{ section.settings.eyebrow }}</p><h2>{{ section.settings.heading }}</h2><p>{{ section.settings.text }}</p></div>
+    {% form 'customer', class: 'newsletter-form' %}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      <label class="visually-hidden" for="NewsletterEmail-{{ section.id }}">Email address</label>
+      <input id="NewsletterEmail-{{ section.id }}" type="email" name="contact[email]" value="{{ form.email }}" placeholder="Email address" autocorrect="off" autocapitalize="off" autocomplete="email" required>
+      <button type="submit" aria-label="Subscribe">{% render 'icon', name: 'arrow' %}</button>
+      {%- if form.posted_successfully? -%}<p class="form-message form-message--success" role="status">You’re on the list. Watch your inbox for the next field note.</p>{%- endif -%}
+      {%- if form.errors -%}<div class="form-message form-message--error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+    {% endform %}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Newsletter",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "FIELD NOTES" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Notes for the road." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Product releases, packing studies, and care guidance. Sent occasionally." }
+  ],
+  "presets": [{ "name": "Newsletter" }]
+}
+{% endschema %}
+

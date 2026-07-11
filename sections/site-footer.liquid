@@ -1,0 +1,33 @@
+{%- liquid
+  assign new_arrivals_url = collections['new-arrivals'].url | default: routes.all_products_collection_url
+  assign travel_url = collections['travel'].url | default: routes.all_products_collection_url
+  assign work_url = collections['work'].url | default: routes.all_products_collection_url
+-%}
+<footer class="site-footer">
+  <div class="page-width site-footer__grid">
+    <div class="site-footer__brand">
+      <a class="site-footer__wordmark" href="{{ routes.root_url }}">{{ settings.wordmark | default: shop.name }}</a>
+      <p>{{ section.settings.tagline }}</p>
+    </div>
+    <nav aria-label="Shop"><h2>Shop</h2><ul role="list">{%- for link in section.settings.shop_menu.links -%}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{%- else -%}<li><a href="{{ new_arrivals_url }}">New Arrivals</a></li><li><a href="{{ travel_url }}">Travel</a></li><li><a href="{{ work_url }}">Work</a></li>{%- endfor -%}</ul></nav>
+    <nav aria-label="Information"><h2>Information</h2><ul role="list">{%- for link in section.settings.info_menu.links -%}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{%- else -%}<li><a href="/pages/about">About</a></li><li><a href="/pages/materials-care">Materials & care</a></li><li><a href="/pages/shipping-returns">Shipping & returns</a></li><li><a href="/pages/contact">Contact</a></li>{%- endfor -%}</ul></nav>
+    <div class="site-footer__contact"><h2>Client care</h2><p>Monday–Friday<br>9am–5pm ET</p><a href="mailto:{{ section.settings.email }}">{{ section.settings.email }}</a></div>
+  </div>
+  <div class="page-width site-footer__bottom">
+    <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name | default: 'VARNOR' }}</p>
+    <nav aria-label="Legal"><ul role="list">{%- for link in section.settings.policy_menu.links -%}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{%- else -%}<li><a href="{{ shop.privacy_policy.url }}">Privacy</a></li><li><a href="{{ shop.terms_of_service.url }}">Terms</a></li>{%- endfor -%}</ul></nav>
+    <p>USD / United States</p>
+  </div>
+</footer>
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    { "type": "textarea", "id": "tagline", "label": "Tagline", "default": "Considered carry for workdays, short trips, and everything between." },
+    { "type": "link_list", "id": "shop_menu", "label": "Shop menu" },
+    { "type": "link_list", "id": "info_menu", "label": "Information menu" },
+    { "type": "link_list", "id": "policy_menu", "label": "Policy menu" },
+    { "type": "text", "id": "email", "label": "Contact email", "default": "care@varnor.example" }
+  ]
+}
+{% endschema %}

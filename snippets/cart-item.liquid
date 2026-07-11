@@ -1,0 +1,39 @@
+{%- liquid
+  assign item_fallback_image = 'transit-pack.png'
+  case item.product.handle
+    when 'weekender-42'
+      assign item_fallback_image = 'weekender-42.png'
+    when 'studio-tote'
+      assign item_fallback_image = 'studio-tote.png'
+    when 'grid-tech-organizer'
+      assign item_fallback_image = 'grid-tech-organizer.png'
+    when 'cable-folio'
+      assign item_fallback_image = 'cable-folio.png'
+    when 'passage-sleeve'
+      assign item_fallback_image = 'passage-sleeve.png'
+    when 'field-desk-mat'
+      assign item_fallback_image = 'field-desk-mat.png'
+    when 'divide-travel-pouch'
+      assign item_fallback_image = 'divide-travel-pouch.png'
+  endcase
+-%}
+<div class="cart-item" data-cart-item data-line-key="{{ item.key }}">
+  <a class="cart-item__image" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
+    {%- if item.image -%}{{ item.image | image_url: width: 240 | image_tag: loading: 'lazy', alt: item.image.alt }}{%- else -%}<img src="{{ item_fallback_image | asset_url }}" alt="{{ item.product.title | escape }}" width="240" height="300" loading="lazy">{%- endif -%}
+  </a>
+  <div class="cart-item__details">
+    <div class="cart-item__topline">
+      <div>
+        <a class="cart-item__title" href="{{ item.url }}">{{ item.product.title }}</a>
+        {%- unless item.product.has_only_default_variant -%}
+          <p class="cart-item__variant">{{ item.variant.title }}</p>
+        {%- endunless -%}
+      </div>
+      <span class="cart-item__price">{{ item.final_line_price | money }}</span>
+    </div>
+    <div class="cart-item__actions">
+      {% render 'quantity-selector', value: item.quantity, min: 0, line_key: item.key, name: 'updates[]' %}
+      <button type="button" class="text-link text-link--small" data-cart-remove data-line-key="{{ item.key }}">{{ 'cart.general.remove' | t }}</button>
+    </div>
+  </div>
+</div>

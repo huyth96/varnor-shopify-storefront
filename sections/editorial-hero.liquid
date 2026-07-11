@@ -1,0 +1,55 @@
+{%- liquid
+  assign primary_href = section.settings.primary_link | default: routes.all_products_collection_url
+  assign secondary_href = section.settings.secondary_link | default: routes.all_products_collection_url
+  if primary_href contains '/collections/travel' and collections['travel'] == blank
+    assign primary_href = routes.all_products_collection_url
+  endif
+  if secondary_href contains '/collections/new-arrivals' and collections['new-arrivals'] == blank
+    assign secondary_href = routes.all_products_collection_url
+  endif
+-%}
+<section class="editorial-hero editorial-hero--{{ section.settings.image_position }}">
+  <div class="editorial-hero__content">
+    <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+    <h1>
+      {%- assign heading_lines = section.settings.heading | split: '. ' -%}
+      {%- for heading_line in heading_lines -%}
+        <span>{{ heading_line }}{% unless heading_line contains '.' %}{% unless forloop.last %}.{% endunless %}{% endunless %}</span>
+      {%- endfor -%}
+    </h1>
+    <p class="editorial-hero__text">{{ section.settings.text }}</p>
+    <div class="editorial-hero__actions">
+      {%- if section.settings.primary_label != blank -%}<a class="button button--accent" href="{{ primary_href }}">{{ section.settings.primary_label }}</a>{%- endif -%}
+      {%- if section.settings.secondary_label != blank -%}<a class="text-link" href="{{ secondary_href }}">{{ section.settings.secondary_label }}</a>{%- endif -%}
+    </div>
+  </div>
+  <div class="editorial-hero__media">
+    {% render 'responsive-image', image: section.settings.image, fallback: 'varnor-hero.png', alt: section.settings.image_alt, class: 'editorial-hero__image', sizes: '(min-width: 990px) 58vw, 100vw', loading: 'eager', width: 1800, height: 1013 %}
+    {%- if section.settings.media_caption != blank or section.settings.media_detail != blank -%}
+      <div class="editorial-hero__caption">
+        {%- if section.settings.media_caption != blank -%}<strong>{{ section.settings.media_caption }}</strong>{%- endif -%}
+        {%- if section.settings.media_detail != blank -%}<span>{{ section.settings.media_detail }}</span>{%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Editorial hero",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "THE COMMUTER SERIES" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Designed to move. Built to endure." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Considered carry for the rhythm of work, travel, and everything between." },
+    { "type": "text", "id": "primary_label", "label": "Primary button label", "default": "SHOP THE COLLECTION" },
+    { "type": "url", "id": "primary_link", "label": "Primary button link" },
+    { "type": "text", "id": "secondary_label", "label": "Secondary link label", "default": "EXPLORE NEW ARRIVALS" },
+    { "type": "url", "id": "secondary_link", "label": "Secondary link" },
+    { "type": "image_picker", "id": "image", "label": "Campaign image" },
+    { "type": "text", "id": "image_alt", "label": "Image alt text", "default": "Commuter wearing a graphite Transit Pack beside warm limestone architecture" },
+    { "type": "text", "id": "media_caption", "label": "Image caption", "default": "TRANSIT PACK" },
+    { "type": "text", "id": "media_detail", "label": "Image caption detail", "default": "GRAPHITE / 24L" },
+    { "type": "select", "id": "image_position", "label": "Image position", "default": "right", "options": [{ "value": "right", "label": "Right" }, { "value": "left", "label": "Left" }] }
+  ],
+  "presets": [{ "name": "Editorial hero" }]
+}
+{% endschema %}

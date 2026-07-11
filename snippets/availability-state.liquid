@@ -1,0 +1,8 @@
+{%- assign selected_variant = variant | default: product.selected_or_first_available_variant -%}
+<p class="availability{% unless selected_variant.available %} availability--unavailable{% endunless %}" data-availability>
+  <span class="availability__dot" aria-hidden="true"></span>
+  <span data-availability-text>
+    {%- if selected_variant.available -%}In stock — dispatches in 1–2 business days{%- else -%}Currently unavailable{%- endif -%}
+  </span>
+</p>
+

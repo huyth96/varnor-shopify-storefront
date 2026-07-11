@@ -1,0 +1,21 @@
+<section class="service-strip" aria-label="Store services">
+  <div class="page-width service-strip__grid">
+    <div class="service-strip__item">{% render 'icon', name: 'truck' %}<span><strong>{{ section.settings.shipping_heading }}</strong><small>{{ section.settings.shipping_text }}</small></span></div>
+    <div class="service-strip__item">{% render 'icon', name: 'return' %}<span><strong>{{ section.settings.returns_heading }}</strong><small>{{ section.settings.returns_text }}</small></span></div>
+    <div class="service-strip__item">{% render 'icon', name: 'shield' %}<span><strong>{{ section.settings.warranty_heading }}</strong><small>{{ section.settings.warranty_text }}</small></span></div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Shipping & returns",
+  "settings": [
+    { "type": "text", "id": "shipping_heading", "label": "Shipping heading", "default": "Complimentary shipping" },
+    { "type": "text", "id": "shipping_text", "label": "Shipping text", "default": "On orders over $150" },
+    { "type": "text", "id": "returns_heading", "label": "Returns heading", "default": "30-day returns" },
+    { "type": "text", "id": "returns_text", "label": "Returns text", "default": "Unused, original condition" },
+    { "type": "text", "id": "warranty_heading", "label": "Warranty heading", "default": "Built for repeat use" },
+    { "type": "text", "id": "warranty_text", "label": "Warranty text", "default": "Material support from our care team" }
+  ],
+  "presets": [{ "name": "Shipping & returns" }]
+}
+{% endschema %}

@@ -1,0 +1,40 @@
+{%- for option in product.options_with_values -%}
+  <fieldset class="variant-fieldset" data-option-position="{{ option.position }}">
+    <legend class="variant-fieldset__legend">
+      {{ option.name }}: <span data-selected-option>{{ option.selected_value }}</span>
+    </legend>
+    <div class="variant-options">
+      {%- for value in option.values -%}
+        {%- liquid
+          assign input_id = section.id | append: '-' | append: option.position | append: '-' | append: forloop.index0
+          assign option_value_name = value.name | default: value
+          assign swatch_value = option_value_name | handleize
+          assign option_index = option.position | minus: 1
+          assign option_available = false
+          for variant in product.variants
+            if variant.options[option_index] == option_value_name and variant.available
+              assign option_available = true
+              break
+            endif
+          endfor
+        -%}
+        <input
+          class="variant-option__input visually-hidden"
+          type="radio"
+          id="{{ input_id }}"
+          name="options[{{ option.name | escape }}]"
+          value="{{ option_value_name | escape }}"
+          data-option-value
+          {% if option.selected_value == option_value_name %}checked{% endif %}
+        >
+        <label class="variant-option{% unless option_available %} is-unavailable{% endunless %}" for="{{ input_id }}">
+          {%- if option.name == 'Color' or option.name == 'Colour' -%}
+            <span class="variant-option__swatch swatch--{{ swatch_value }}" aria-hidden="true"></span>
+          {%- endif -%}
+          <span>{{ option_value_name }}</span>
+          {%- unless option_available -%}<small>Sold out</small>{%- endunless -%}
+        </label>
+      {%- endfor -%}
+    </div>
+  </fieldset>
+{%- endfor -%}

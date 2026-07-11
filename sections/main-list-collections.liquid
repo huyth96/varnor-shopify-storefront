@@ -1,0 +1,5 @@
+<section class="section page-width"><header class="collection-header"><div><p class="eyebrow">EXPLORE</p><h1>Collections</h1></div></header><div class="category-grid">{%- for collection in collections -%}<a class="category-tile" href="{{ collection.url }}"><div class="category-tile__media">{%- if collection.featured_image -%}{{ collection.featured_image | image_url: width: 1200 | image_tag: loading: 'lazy', alt: collection.title }}{%- else -%}{% render 'responsive-image', fallback: 'transit-pack.png', alt: collection.title, width: 1200, height: 1500 %}{%- endif -%}</div><div class="category-tile__content"><span>{{ collection.title }}</span><small>{{ collection.products_count }} pieces</small>{% render 'icon', name: 'arrow' %}</div></a>{%- endfor -%}</div></section>
+{% schema %}
+{ "name": "Collection list", "settings": [] }
+{% endschema %}
+

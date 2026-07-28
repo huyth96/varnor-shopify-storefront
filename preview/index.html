@@ -1,0 +1,240 @@
+<!doctype html>
+<html class="js" lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#F3EFE6">
+    <meta name="description" content="Static local preview of the VARNOR Shopify theme.">
+    <title>VARNOR — Local storefront preview</title>
+    <style>
+      :root {
+        --color-bg: #F3EFE6;
+        --color-surface: #E8E1D5;
+        --color-text: #20211F;
+        --color-muted: #746F67;
+        --color-accent: #A55F35;
+        --color-success: #3E6251;
+        --color-error: #9B3E32;
+        --page-width: 1440px;
+        --button-radius: 0px;
+        --card-radius: 0px;
+      }
+    </style>
+    <link rel="stylesheet" href="../assets/theme.css">
+    <script src="./preview.js" defer></script>
+  </head>
+  <body class="template-index">
+    <svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden">
+      <defs>
+        <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></symbol>
+        <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+        <symbol id="icon-account" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.6-4.1 3-6.2 7-6.2s6.4 2.1 7 6.2"/></symbol>
+        <symbol id="icon-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></symbol>
+        <symbol id="icon-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+        <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4 12h15M14 6l6 6-6 6"/></symbol>
+        <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+        <symbol id="icon-truck" viewBox="0 0 24 24"><path d="M3 6h11v11H3zM14 10h4l3 3v4h-7z"/><circle cx="7" cy="19" r="2"/><circle cx="18" cy="19" r="2"/></symbol>
+        <symbol id="icon-return" viewBox="0 0 24 24"><path d="M8 7H4v-4M4 7a9 9 0 1 1-1 8"/></symbol>
+        <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.7 3 8.1 7.5 9.5 4.5-1.4 7.5-4.8 7.5-9.5V6L12 3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></symbol>
+      </defs>
+    </svg>
+
+    <a class="skip-link" href="#MainContent">Skip to content</a>
+    <div class="announcement-bar" role="region" aria-label="Announcement">COMPLIMENTARY SHIPPING ON ORDERS OVER $150</div>
+
+    <header class="site-header" data-site-header>
+      <div class="site-header__inner page-width">
+        <button class="icon-button site-header__menu-button" type="button" data-drawer-open="MobileMenu" aria-controls="MobileMenu" aria-expanded="false">
+          <span class="visually-hidden">Open menu</span><svg><use href="#icon-menu"/></svg>
+        </button>
+
+        <a class="site-header__logo" href="#MainContent" aria-label="VARNOR home">VARNOR</a>
+
+        <nav class="site-header__nav" aria-label="Main navigation">
+          <ul class="site-header__nav-list" role="list">
+            <li><a href="#featured">New Arrivals</a></li>
+            <li><a href="#travel">Travel</a></li>
+            <li><a href="#work">Work</a></li>
+            <li><a href="#materials">About</a></li>
+          </ul>
+        </nav>
+
+        <div class="site-header__utilities">
+          <button class="icon-button" type="button" data-drawer-open="SearchDrawer" aria-controls="SearchDrawer" aria-expanded="false">
+            <span class="visually-hidden">Search</span><svg><use href="#icon-search"/></svg>
+          </button>
+          <button class="icon-button site-header__account" type="button" data-preview-toast="Accounts become active after connecting Shopify">
+            <span class="visually-hidden">Account</span><svg><use href="#icon-account"/></svg>
+          </button>
+          <button class="icon-button site-header__bag" type="button" data-drawer-open="CartDrawer" aria-controls="CartDrawer" aria-expanded="false">
+            <span class="visually-hidden">Bag</span><svg><use href="#icon-bag"/></svg><span class="site-header__cart-count">0</span>
+          </button>
+        </div>
+      </div>
+
+      <aside id="MobileMenu" class="drawer drawer--left mobile-menu" data-drawer aria-hidden="true" aria-label="Mobile menu">
+        <div class="drawer__header"><span class="drawer__eyebrow">Menu</span><button class="icon-button" type="button" data-drawer-close><span class="visually-hidden">Close menu</span><svg><use href="#icon-close"/></svg></button></div>
+        <nav aria-label="Mobile navigation">
+          <ul class="mobile-menu__list" role="list">
+            <li><a href="#featured" data-drawer-close>New Arrivals</a></li>
+            <li><a href="#travel" data-drawer-close>Travel</a></li>
+            <li><a href="#work" data-drawer-close>Work</a></li>
+            <li><a href="#materials" data-drawer-close>About</a></li>
+          </ul>
+          <button class="mobile-menu__account" type="button" data-preview-toast="Accounts become active after connecting Shopify">Account</button>
+        </nav>
+      </aside>
+
+      <aside id="SearchDrawer" class="search-drawer" data-drawer aria-hidden="true" aria-label="Search">
+        <div class="page-width search-drawer__inner">
+          <div class="search-drawer__topline">
+            <p class="drawer__eyebrow">Search VARNOR</p>
+            <button class="icon-button" type="button" data-drawer-close><span class="visually-hidden">Close search</span><svg><use href="#icon-close"/></svg></button>
+          </div>
+          <form class="search-form" data-preview-search>
+            <span class="search-form__icon"><svg><use href="#icon-search"/></svg></span>
+            <label class="visually-hidden" for="HeaderSearch">Search</label>
+            <input id="HeaderSearch" type="search" placeholder="Search products">
+            <button class="search-form__clear" type="reset">Clear</button>
+            <button class="button button--dark search-form__submit" type="submit">Search</button>
+          </form>
+        </div>
+      </aside>
+    </header>
+
+    <main id="MainContent" class="main-content" role="main" tabindex="-1">
+      <section class="editorial-hero editorial-hero--right">
+        <div class="editorial-hero__content">
+          <p class="eyebrow">THE COMMUTER SERIES</p>
+          <h1><span>Designed to move.</span><span>Built to endure.</span></h1>
+          <p class="editorial-hero__text">Considered carry for the rhythm of work, travel, and everything between.</p>
+          <div class="editorial-hero__actions">
+            <a class="button button--accent" href="#travel">SHOP THE COLLECTION</a>
+            <a class="text-link" href="#featured">EXPLORE NEW ARRIVALS</a>
+          </div>
+        </div>
+        <div class="editorial-hero__media">
+          <img class="editorial-hero__image" src="../assets/varnor-hero.png" alt="Commuter wearing a graphite Transit Pack beside warm limestone architecture" width="1672" height="941">
+          <div class="editorial-hero__caption"><strong>TRANSIT PACK</strong><span>GRAPHITE / 24L</span></div>
+        </div>
+      </section>
+
+      <section id="featured" class="section featured-collection">
+        <div class="page-width">
+          <div class="section-heading">
+            <div><p class="eyebrow">NEW ARRIVALS</p><h2>Carry, considered.</h2></div>
+            <a class="text-link" href="#featured">VIEW ALL</a>
+          </div>
+          <div class="product-grid product-grid--4">
+            <article class="product-card">
+              <a class="product-card__media" href="#spotlight" aria-label="View Transit Pack"><img class="product-card__image" src="../assets/transit-pack.png" alt="Graphite Transit Pack" width="1122" height="1402"><span class="product-card__badge">New</span></a>
+              <div class="product-card__content"><div class="product-card__heading-row"><h3 class="product-card__title"><a href="#spotlight">Transit Pack</a></h3><span class="price__current">$189</span></div><div class="product-card__footer"><div class="product-card__swatches" aria-label="Available colors"><span class="mini-swatch swatch--graphite"></span><span class="mini-swatch swatch--field-olive"></span><span class="mini-swatch swatch--sandstone"></span></div><button class="quick-add-button" type="button" data-preview-toast="Transit Pack added in the Shopify version"><span><svg><use href="#icon-plus"/></svg> Quick add</span></button></div></div>
+            </article>
+            <article class="product-card">
+              <a class="product-card__media" href="#travel" aria-label="View Weekender 42"><img class="product-card__image" src="../assets/weekender-42.png" alt="Graphite Weekender 42" width="1122" height="1402"><span class="product-card__badge">New</span></a>
+              <div class="product-card__content"><div class="product-card__heading-row"><h3 class="product-card__title"><a href="#travel">Weekender 42</a></h3><span class="price__current">$245</span></div><div class="product-card__footer"><div class="product-card__swatches"><span class="mini-swatch swatch--graphite"></span><span class="mini-swatch swatch--field-olive"></span></div><button class="quick-add-button" type="button" data-preview-toast="Weekender 42 added in the Shopify version"><span><svg><use href="#icon-plus"/></svg> Quick add</span></button></div></div>
+            </article>
+            <article class="product-card">
+              <a class="product-card__media" href="#work" aria-label="View Cable Folio"><img class="product-card__image" src="../assets/cable-folio.png" alt="Cable Folio" width="1122" height="1402"><span class="product-card__badge">New</span></a>
+              <div class="product-card__content"><div class="product-card__heading-row"><h3 class="product-card__title"><a href="#work">Cable Folio</a></h3><span class="price__current">$68</span></div><div class="product-card__footer"><div class="product-card__swatches"><span class="mini-swatch swatch--graphite"></span><span class="mini-swatch swatch--saddle"></span></div><button class="quick-add-button" type="button" data-preview-toast="Cable Folio added in the Shopify version"><span><svg><use href="#icon-plus"/></svg> Quick add</span></button></div></div>
+            </article>
+            <article class="product-card">
+              <a class="product-card__media" href="#work" aria-label="View Studio Tote"><img class="product-card__image" src="../assets/studio-tote.png" alt="Studio Tote" width="1122" height="1402"><span class="product-card__badge">New</span></a>
+              <div class="product-card__content"><div class="product-card__heading-row"><h3 class="product-card__title"><a href="#work">Studio Tote</a></h3><span class="price__current">$138</span></div><div class="product-card__footer"><div class="product-card__swatches"><span class="mini-swatch swatch--graphite"></span><span class="mini-swatch swatch--sandstone"></span></div><button class="quick-add-button" type="button" data-preview-toast="Studio Tote added in the Shopify version"><span><svg><use href="#icon-plus"/></svg> Quick add</span></button></div></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="work" class="section category-showcase">
+        <div class="page-width">
+          <div class="section-heading"><div><p class="eyebrow">SHOP BY USE</p><h2>A system for the way you move.</h2></div></div>
+          <div class="category-grid">
+            <a class="category-tile" href="#spotlight"><div class="category-tile__media"><img src="../assets/transit-pack.png" alt="Transit Pack" width="1122" height="1402"></div><div class="category-tile__content"><span>For the commute</span><small>Work-ready carry</small><svg><use href="#icon-arrow"/></svg></div></a>
+            <a class="category-tile" href="#travel"><div class="category-tile__media"><img src="../assets/varnor-travel-lifestyle.png" alt="Travel collection" width="1672" height="941"></div><div class="category-tile__content"><span>For the departure</span><small>Travel in measured form</small><svg><use href="#icon-arrow"/></svg></div></a>
+            <a class="category-tile" href="#materials"><div class="category-tile__media"><img src="../assets/field-desk-mat.png" alt="Field Desk Mat" width="1122" height="1402"></div><div class="category-tile__content"><span>For the desk</span><small>A quieter workspace</small><svg><use href="#icon-arrow"/></svg></div></a>
+          </div>
+        </div>
+      </section>
+
+      <section id="spotlight" class="section product-spotlight">
+        <div class="page-width product-spotlight__grid">
+          <div class="product-spotlight__media"><img class="product-spotlight__image" src="../assets/transit-pack.png" alt="Graphite Transit Pack" width="1122" height="1402"></div>
+          <div class="product-spotlight__content">
+            <p class="eyebrow">THE DAILY STANDARD</p>
+            <h2>Transit Pack</h2>
+            <p class="product-spotlight__fallback-price">$189</p>
+            <p>A structured 22-liter pack with enough room for the workday and the restraint to carry beyond it.</p>
+            <ul class="feature-list" role="list">
+              <li><span>01</span> 22-liter volume with a protected 16-inch laptop sleeve</li>
+              <li><span>02</span> Dual-access organization for quick transitions</li>
+              <li><span>03</span> Recycled shell fabric and powder-coated hardware</li>
+            </ul>
+            <button class="button button--dark" type="button" data-preview-toast="Product pages become active after uploading to Shopify">VIEW THE TRANSIT PACK</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="materials" class="section materials-story">
+        <div class="page-width materials-story__grid">
+          <div class="materials-story__content">
+            <p class="eyebrow">MATERIAL STUDY 01</p>
+            <h2>Built from the detail outward.</h2>
+            <p>We start with the places a bag carries tension: the zip, the handle, the base, and every seam that joins them.</p>
+            <dl class="materials-story__facts">
+              <div><dt>01</dt><dd><strong>Tension-tested</strong><span>Reinforced at daily load points</span></dd></div>
+              <div><dt>02</dt><dd><strong>Lower-impact shell</strong><span>Recycled high-tenacity nylon</span></dd></div>
+              <div><dt>03</dt><dd><strong>Serviceable details</strong><span>Selected replaceable hardware</span></dd></div>
+            </dl>
+            <a class="text-link" href="#materials">EXPLORE MATERIALS &amp; CARE</a>
+          </div>
+          <div class="materials-story__media"><img class="materials-story__image" src="../assets/varnor-craftsmanship.png" alt="Hands inspecting a graphite backpack seam and zipper" width="1536" height="1024"></div>
+        </div>
+      </section>
+
+      <section id="travel" class="lifestyle-banner">
+        <div class="lifestyle-banner__media"><img class="lifestyle-banner__image" src="../assets/varnor-travel-lifestyle.png" alt="Traveler carrying a graphite weekender along a quiet railway platform" width="1672" height="941"></div>
+        <div class="lifestyle-banner__overlay">
+          <p class="eyebrow">THE 48-HOUR EDIT</p>
+          <h2>Leave with less. Carry it better.</h2>
+          <p>A measured system for the short trip: one weekender, one pouch, no wasted space.</p>
+          <a class="button button--light" href="#featured">SHOP TRAVEL</a>
+        </div>
+      </section>
+
+      <section class="promotional-banner"><div class="page-width promotional-banner__inner"><p>Build a coordinated carry system for work and travel.</p><a class="text-link" href="#featured">SHOP ALL</a></div></section>
+    </main>
+
+    <section class="service-strip" aria-label="Store services">
+      <div class="page-width service-strip__grid">
+        <div class="service-strip__item"><svg><use href="#icon-truck"/></svg><span><strong>Complimentary shipping</strong><small>On orders over $150</small></span></div>
+        <div class="service-strip__item"><svg><use href="#icon-return"/></svg><span><strong>30-day returns</strong><small>Unused, original condition</small></span></div>
+        <div class="service-strip__item"><svg><use href="#icon-shield"/></svg><span><strong>Built for repeat use</strong><small>Material support from our care team</small></span></div>
+      </div>
+    </section>
+
+    <section class="newsletter-section">
+      <div class="page-width newsletter-section__inner">
+        <div><p class="eyebrow">FIELD NOTES</p><h2>Notes for the road.</h2><p>Product releases, packing studies, and care guidance. Sent occasionally.</p></div>
+        <form class="newsletter-form" data-preview-newsletter><label class="visually-hidden" for="NewsletterEmail">Email address</label><input id="NewsletterEmail" type="email" placeholder="Email address" required><button type="submit" aria-label="Subscribe"><svg><use href="#icon-arrow"/></svg></button></form>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="page-width site-footer__grid">
+        <div class="site-footer__brand"><a class="site-footer__wordmark" href="#MainContent">VARNOR</a><p>Considered carry for workdays, short trips, and everything between.</p></div>
+        <nav aria-label="Shop"><h2>Shop</h2><ul role="list"><li><a href="#featured">New Arrivals</a></li><li><a href="#travel">Travel</a></li><li><a href="#work">Work</a></li></ul></nav>
+        <nav aria-label="Information"><h2>Information</h2><ul role="list"><li><a href="#materials">About</a></li><li><a href="#materials">Materials &amp; care</a></li><li><a href="#MainContent">Shipping &amp; returns</a></li><li><a href="mailto:care@varnor.example">Contact</a></li></ul></nav>
+        <div class="site-footer__contact"><h2>Client care</h2><p>Monday–Friday<br>9am–5pm ET</p><a href="mailto:care@varnor.example">care@varnor.example</a></div>
+      </div>
+      <div class="page-width site-footer__bottom"><p>&copy; 2026 VARNOR</p><nav aria-label="Legal"><ul role="list"><li><a href="#MainContent">Privacy</a></li><li><a href="#MainContent">Terms</a></li></ul></nav><p>USD / United States</p></div>
+    </footer>
+
+    <aside id="CartDrawer" class="drawer drawer--right cart-drawer" data-drawer aria-hidden="true" aria-label="Shopping bag">
+      <div class="drawer__header"><h2 class="drawer__title">Your bag <span>(0)</span></h2><button class="icon-button" type="button" data-drawer-close><span class="visually-hidden">Close bag</span><svg><use href="#icon-close"/></svg></button></div>
+      <div class="cart-drawer__empty"><p class="eyebrow">YOUR BAG IS EMPTY</p><h3>Start with the essentials.</h3><p>Add products after the theme is connected to a Shopify catalog.</p><button class="button button--dark" type="button" data-drawer-close>CONTINUE SHOPPING</button></div>
+    </aside>
+    <div class="toast-region" data-toast-region aria-live="polite" aria-atomic="true"></div>
+    <div class="drawer-backdrop" data-drawer-backdrop hidden></div>
+  </body>
+</html>
